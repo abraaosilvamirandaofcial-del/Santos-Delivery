@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santos Delivery - Marmitaria Premium</title>
+    <!-- Importação de Fonte Moderna (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Modern Design System & CSS Variables */
+        :root {
+            --cor-fundo: #f8fafc;
+            --cor-primaria: #f97316;
+            --cor-primaria-hover: #ea580c;
+            --cor-primaria-suave: #fff7ed;
+            --cor-escura: #1e1b18;
+            --cor-escura-suave: #2d2824;
+            --cor-card: #ffffff;
+            --cor-texto: #334155;
+            --cor-texto-mutado: #64748b;
+            --cor-borda: #e2e8f0;
+            --cor-sucesso: #10b981;
+            --cor-sucesso-hover: #059669;
+            --cor-perigo: #ef4444;
+            --sombra-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --sombra-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            --sombra-lg: 0 20px 30px -10px rgba(0,0,0,0.1);
+            --borda-raio: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            padding-bottom: 120px;
+            line-height: 1.5;
+        }
+
+        /* Top Header */
+        header {
+            background: linear-gradient(135deg, var(--cor-escura) 0%, var(--cor-escura-suave) 100%);
+            color: white;
+            padding: 48px 20px 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            box-shadow: var(--sombra-md);
+            position: relative;
+        }
+
+        .btn-modo-dono {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-modo-dono:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        header h1 span {
+            color: var(--cor-primaria);
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Category Titles */
+        .categoria-titulo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin: 36px 0 16px 0;
+            color: var(--cor-escura);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .categoria-titulo::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--cor-borda);
+            border-radius: 2px;
+        }
+
+        /* Product Cards */
+        .item-cardapio {
+            background-color: var(--cor-card);
+            border-radius: var(--borda-raio);
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--sombra-sm);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--cor-borda);
+        }
+
+        .item-cardapio:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sombra-md);
+            border-color: #cbd5e1;
+        }
+
+        .item-info {
+            flex: 1;
+            padding-right: 16px;
+        }
+
+        .item-info h3 {
+            color: var(--cor-escura);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .preco {
+            font-weight: 800;
+            color: var(--cor-primaria);
+            font-size: 1.2rem;
+        }
+
+        .btn-adicionar {
+            background-color: var(--cor-primaria-suave);
+            color: var(--cor-primaria);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-adicionar:hover {
+            background-color: var(--cor-primaria);
+            color: white;
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Quantity Controller */
+        .controle-qtd {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 100px;
+        }
+
+        .btn-qtd {
+            background-color: var(--cor-card);
+            color: var(--cor-escura);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sombra-sm);
+            transition: all 0.2s ease;
+        }
+
+        .btn-qtd:hover {
+            background-color: var(--cor-escura);
+            color: white;
+        }
+
+        .qtd-numero {
+            font-size: 1rem;
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+            color: var(--cor-escura);
+        }
+
+        /* Cart Summary Card */
+        .resumo-compras {
+            background: var(--cor-card);
+            padding: 24px;
+            border-radius: var(--borda-raio);
+            margin-top: 28px;
+            box-shadow: var(--sombra-sm);
+            border: 1px solid var(--cor-borda);
+        }
+
+        .resumo-compras h3 {
+            font-size: 1.15rem;
+            color: var(--cor-escura);
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--cor-fundo);
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .item-carrinho-lista {
+            font-size: 0.95rem;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--cor-borda);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-carrinho-lista:last-child {
+            border-bottom: none;
+        }
+
+        .botoes-carrinho-acoes {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-editar-item {
+            background: #f1f5f9;
+            color: var(--cor-texto);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-editar-item:hover { 
+            background: #e2e8f0; 
+            color: var(--cor-escura);
+        }
+
+        .btn-remover {
+            background: #fef2f2;
+            color: var(--cor-perigo);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 6px 12px;
+            border-radius: 100px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-remover:hover { 
+            background: var(--cor-perigo);
+            color: white;
+        }
+
+        /* Calculation Breakdown */
+        .area-calculo {
+            background-color: var(--cor-primaria-suave);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            padding: 24px;
+            border-radius: var(--borda-raio);
+            margin-top: 24px;
+        }
+
+        .area-calculo h3 {
+            font-size: 1.1rem;
+            color: var(--cor-escura);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .linha-calculo {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--cor-texto-mutado);
+        }
+
+        .linha-calculo.total {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--cor-escura);
+            border-top: 2px dashed rgba(249, 115, 22, 0.3);
+            padding-top: 14px;
+            margin-top: 14px;
+        }
+
+        /* Delivery Details Form */
+        .dados-entrega {
+            background-color: var(--cor-card);
+            padding: 28px;
+            border-radius: var(--borda-raio);
+            margin-top: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--sombra-sm);
+            border: 1px solid var(--cor-borda);
+        }
+
+        .dados-entrega h3 {
+            margin-bottom: 20px;
+            color: var(--cor-escura);
+            font-size: 1.15rem;
+            border-bottom: 2px solid var(--cor-fundo);
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--cor-escura);
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--cor-borda);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--cor-escura);
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .campo input:focus, .campo select:focus {
+            border-color: var(--cor-primaria);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+        }
+
+        .opcao-checkbox-simples {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--cor-escura);
+            cursor: pointer;
+            gap: 12px;
+        }
+
+        .opcao-checkbox-simples input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--cor-primaria);
+            cursor: pointer;
+        }
+
+        /* Modals Modernized */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-conteudo {
+            background: white;
+            padding: 32px;
+            border-radius: 28px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--sombra-lg);
+        }
+
+        .modal-conteudo h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--cor-escura);
+            font-weight: 800;
+            border-bottom: 2px solid var(--cor-fundo);
+            padding-bottom: 12px;
+        }
+
+        .secao-modal-titulo {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+            margin: 20px 0 12px 0;
+            color: var(--cor-escura);
+        }
+
+        .grade-checkbox {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .grade-checkbox { grid-template-columns: 1fr; }
+        }
+
+        .opcao-checkbox {
+            display: flex;
+            align-items: center;
+            background: var(--cor-fundo);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--cor-borda);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .opcao-checkbox:hover {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+
+        .opcao-checkbox input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--cor-primaria);
+        }
+
+        .modal-botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn-modal-confirmar {
+            flex: 2; 
+            background: var(--cor-sucesso); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            border-radius: 100px; 
+            font-weight: 700; 
+            font-size: 0.95rem; 
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-confirmar:hover {
+            background: var(--cor-sucesso-hover);
+        }
+
+        .btn-modal-cancelar {
+            flex: 1; 
+            background: #f1f5f9; 
+            color: var(--cor-texto); 
+            border: none; 
+            padding: 14px; 
+            border-radius: 100px; 
+            font-weight: 700; 
+            font-size: 0.95rem; 
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modal-cancelar:hover {
+            background: #e2e8f0;
+        }
+
+        /* Estilo do Input de Senha com Botão Olho */
+        .wrapper-senha {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .wrapper-senha input {
+            width: 100%;
+            padding: 14px 48px 14px 16px;
+            border: 1.5px solid var(--cor-borda);
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            background: var(--cor-fundo);
+        }
+
+        .wrapper-senha input:focus {
+            border-color: var(--cor-primaria);
+            background: #ffffff;
+        }
+
+        .btn-toggle-senha {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            user-select: none;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Floating Checkout Bar */
+        .barra-carrinho {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background-color: var(--cor-escura);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .barra-carrinho-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-carrinho { font-size: 0.9rem; color: #94a3b8; }
+        .total-carrinho strong { font-size: 1.4rem; color: white; display: block; font-weight: 800; }
+
+        .btn-enviar { 
+            background-color: var(--cor-sucesso); 
+            color: white; 
+            border: none; 
+            padding: 14px 28px; 
+            border-radius: 100px; 
+            font-size: 1rem; 
+            font-weight: 700; 
+            cursor: pointer; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--cor-sucesso-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Admin Dashboard Improvements */
+        .item-edicao-dono {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--cor-borda);
+            margin-bottom: 12px;
+        }
+
+        .item-edicao-dono label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--cor-texto-mutado);
+            display: block;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .item-edicao-dono input {
+            width: 100%;
+            padding: 10px;
+            font-size: 0.95rem;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            background: var(--cor-fundo);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 600px) {
+            header { padding: 36px 16px 32px 16px; }
+            header h1 { font-size: 1.8rem; }
+            .btn-modo-dono { top: 12px; right: 12px; font-size: 0.75rem; padding: 6px 12px; }
+            .barra-carrinho { padding: 12px 16px; }
+            .btn-enviar { padding: 12px 20px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="btn-modo-dono" onclick="abrirModalLoginDono()">⚙️ Painel Gestor</button>
+        <h1>Santos <span>Delivery</span></h1>
+        <p>Sabor Caseiro & Marmitaria Premium</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="categoria-titulo">1. Escolha suas Marmitas</div>
+        <div id="container-marmitas-menu"></div>
+
+        <div class="categoria-titulo">2. Bebidas Geladas & Sucos</div>
+        <div id="container-bebidas-menu"></div>
+
+        <div class="resumo-compras">
+            <h3>Itens Adicionados</h3>
+            <div id="lista-carrinho-visual">
+                <p style="color: var(--cor-texto-mutado); font-style: italic; font-size: 0.9rem; text-align: center; padding: 12px 0;">Nenhum item montado ou selecionado ainda.</p>
+            </div>
+        </div>
+
+        <div class="area-calculo">
+            <h3>Resumo Financeiro 🧮</h3>
+            <div class="linha-calculo">
+                <span>Subtotal Marmitas:</span>
+                <span>R$ <span id="calc-marmitas">0,00</span></span>
+            </div>
+            <div class="linha-calculo">
+                <span>Subtotal Adicionais:</span>
+                <span>R$ <span id="calc-adicionais">0,00</span></span>
+            </div>
+            <div class="linha-calculo">
+                <span>Subtotal Bebidas/Sucos:</span>
+                <span>R$ <span id="calc-bebidas">0,00</span></span>
+            </div>
+            <div class="linha-calculo">
+                <span>Taxa de Entrega:</span>
+                <span>R$ <span id="calc-entrega">3,00</span></span>
+            </div>
+            <div class="linha-calculo total">
+                <span>Valor Total Geral:</span>
+                <span>R$ <span id="calc-total">3,00</span></span>
+            </div>
+        </div>
+
+        <div class="dados-entrega">
+            <h3>3. Detalhes para Entrega / Retirada</h3>
+            
+            <div class="campo">
+                <label for="envio">Como deseja receber seu pedido?</label>
+                <select id="envio" onchange="alterarModoEnvio()">
+                    <option value="Entrega">Receber via Delivery (Em Casa)</option>
+                    <option value="Retirada">Retirar no Balcão (Sem Taxa)</option>
+                </select>
+            </div>
+
+            <div class="campo" id="campo-endereco">
+                <label for="endereco">Endereço Completo:</label>
+                <input type="text" id="endereco" placeholder="Rua, Número, Bairro, Ap/Bloco e Ponto de Referência">
+            </div>
+
+            <div class="campo" style="background: var(--cor-fundo); padding: 16px; border-radius: 12px; border: 1px solid var(--cor-borda); display: flex; flex-direction: column; gap: 14px;">
+                <label class="opcao-checkbox-simples">
+                    <input type="checkbox" id="cb-colherzinha">
+                    <span>Vou precisar de colherzinha 🥄</span>
+                </label>
+
+                <div id="secao-copos-descartaveis" style="display: none; border-top: 1px dashed var(--cor-borda); padding-top: 14px; align-items: center; justify-content: space-between;">
+                    <label class="opcao-checkbox-simples" style="flex: 1;">
+                        <input type="checkbox" id="cb-copos" onchange="toggleQuantidadeCopos()">
+                        <span>Deseja copos descartáveis? 🥤</span>
+                    </label>
+                    <div id="controle-qtd-copos" style="display: none; align-items: center; gap: 8px;">
+                        <span style="font-size: 0.85rem; font-weight: 700; color: var(--cor-texto);">Qtd:</span>
+                        <select id="qtd-copos" style="padding: 4px 8px; border-radius: 8px; width: 65px;">
+                            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                            <option value="4">4</option><option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="pagamento">Forma de Pagamento Preferida:</label>
+                <select id="pagamento" onchange="verificarFormaPagamento()">
+                    <option value="Pix">Pix (Código gerado no ato)</option>
+                    <option value="Dinheiro">Dinheiro (Em Espécie)</option>
+                    <option value="Cartão">Cartão Débito / Crédito (Levar Máquina)</option>
+                </select>
+            </div>
+            
+            <div class="campo" id="campo-troco" style="display: none; background: #fffdf0; padding: 16px; border-radius: 12px; border: 1px dashed var(--cor-primaria);">
+                <label for="troco">Precisa de troco para quanto?</label>
+                <input type="text" id="troco" placeholder="Exemplo: R$ 50,00 ou Não preciso">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modais -->
+    <!-- Modal de Login com Olho de Visualização de Senha -->
+    <div id="modal-login-dono" class="modal">
+        <div class="modal-conteudo" style="max-width: 400px;">
+            <h3>Acesso Administrativo 🔐</h3>
+            <p style="font-size:0.85rem; color:var(--cor-texto-mutado); margin-bottom:16px;">Digite a senha para acessar o painel de edição.</p>
+            
+            <div class="campo">
+                <label for="inp-senha-dono">Senha de Acesso:</label>
+                <div class="wrapper-senha">
+                    <input type="password" id="inp-senha-dono" placeholder="Digite sua senha...">
+                    <button type="button" class="btn-toggle-senha" onclick="toggleVisibilidadeSenha('inp-senha-dono', this)">👁️</button>
+                </div>
+            </div>
+
+            <div class="modal-botoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalLoginDono()">Cancelar</button>
+                <button class="btn-modal-confirmar" onclick="validarSenhaDono()">Entrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-montagem" class="modal">
+        <div class="modal-conteudo">
+            <h3 id="modal-titulo">Montar Marmita</h3>
+
+            <div style="background: var(--cor-fundo); padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--cor-borda); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 700; color: var(--cor-escura);">Quantidade deste combo:</span>
+                <div class="controle-qtd">
+                    <button class="btn-qtd" onclick="alterarQtdMarmitaModal(-1)">-</button>
+                    <span class="qtd-numero" id="modal-marmita-qtd-numero">1</span>
+                    <button class="btn-qtd" onclick="alterarQtdMarmitaModal(1)">+</button>
+                </div>
+            </div>
+
+            <label class="secao-modal-titulo">Escolha os Acompanhamentos:</label>
+            <div class="grade-checkbox" id="container-acompanhamentos-interface"></div>
+
+            <label class="secao-modal-titulo">Deseja Opcionais Extras? (Opcional):</label>
+            <div class="grade-checkbox" id="container-extras-interface"></div>
+
+            <div class="modal-botoes">
+                <button class="btn-modal-cancelar" onclick="fecharMontagem()">Voltar</button>
+                <button class="btn-modal-confirmar" onclick="confirmarMarmita()">Confirmar Item</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-bebida" class="modal">
+        <div class="modal-conteudo">
+            <h3 id="modal-bebida-titulo">Selecione os Sabores</h3>
+            <label class="secao-modal-titulo">Opções Disponíveis no Dia:</label>
+            <div id="container-sabores-refrigerante" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+            <div class="modal-botoes">
+                <button class="btn-modal-cancelar" onclick="fecharSelecaoBebida()">Voltar</button>
+                <button class="btn-modal-confirmar" onclick="confirmarSelecaoBebida()">Salvar Sabores</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-dono" class="modal">
+        <div class="modal-conteudo">
+            <h3>Painel Administrativo ⚙️</h3>
+            <p style="font-size:0.85rem; color:var(--cor-texto-mutado); margin-bottom:20px;">Edite os valores e nomes dos itens do menu em tempo real.</p>
+
+            <div style="max-height: 50vh; overflow-y: auto; padding-right: 5px;">
+                <h4 style="font-size:1rem; margin: 12px 0 8px 0; color:var(--cor-primaria);">🍱 Valores das Marmitas</h4>
+                <div id="inputs-marmitas-dono"></div>
+
+                <h4 style="font-size:1rem; margin: 16px 0 8px 0; color:var(--cor-primaria);">🥩 Opcionais Extras</h4>
+                <div id="inputs-extras-dono"></div>
+
+                <h4 style="font-size:1rem; margin: 16px 0 8px 0; color:var(--cor-primaria);">🥤 Valoração de Categorias de Bebidas</h4>
+                <div id="inputs-bebidas-dono"></div>
+
+                <div style="background:var(--cor-fundo); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--cor-borda);">
+                    <h4 style="font-size:0.9rem; margin-bottom: 4px; color:var(--cor-escura);">🥤 Sabores Refrigerante Lata</h4>
+                    <p style="font-size:0.75rem; color:var(--cor-texto-mutado); margin-bottom:8px;">Separe as opções usando vírgula</p>
+                    <input type="text" id="inp-sistema-sabores">
+                </div>
+
+                <div style="background:var(--cor-fundo); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--cor-borda);">
+                    <h4 style="font-size:0.9rem; margin-bottom: 4px; color:var(--cor-escura);">🍾 Sabores Refrigerante 2 Litros</h4>
+                    <p style="font-size:0.75rem; color:var(--cor-texto-mutado); margin-bottom:8px;">Separe as opções usando vírgula</p>
+                    <input type="text" id="inp-sistema-2litros">
+                </div>
+
+                <div style="background:var(--cor-fundo); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--cor-borda);">
+                    <h4 style="font-size:0.9rem; margin-bottom: 4px; color:var(--cor-escura);">🍊 Sabores de Sucos</h4>
+                    <p style="font-size:0.75rem; color:var(--cor-texto-mutado); margin-bottom:8px;">Separe as opções usando vírgula</p>
+                    <input type="text" id="inp-sistema-sucos">
+                </div>
+
+                <div style="background:var(--cor-fundo); padding: 14px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--cor-borda);">
+                    <h4 style="font-size:0.9rem; margin-bottom: 8px; color:var(--cor-escura);">🍚 Lista Geral de Acompanhamentos</h4>
+                    <input type="text" id="inp-sistema-acompanhamentos">
+                </div>
+            </div>
+
+            <div class="modal-botoes">
+                <button class="btn-modal-cancelar" onclick="fecharDono()">Sair</button>
+                <button class="btn-modal-confirmar" onclick="salvarTudoDono()">Atualizar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra do Carrinho Fixa (Checkout) -->
+    <div class="barra-carrinho">
+        <div class="barra-carrinho-wrapper">
+            <div class="total-carrinho">
+                Total Estimado
+                <strong>R$ <span id="valor-total">3,00</span></strong>
+            </div>
+            <button class="btn-enviar" onclick="enviarParaWhatsApp()">
+                Enviar Pedido 📱
+            </button>
+        </div>
+    </div>
+
+    <!-- Script Lógico Integrado -->
+    <script>
+        let CONFIG_SISTEMA = {
+            whatsapp: "5537999939843", 
+            senhaDono: "91415977", // Senha atualizada conforme solicitado
+            marmitas: [
+                { id: "p", nome: "Marmita Econômica (P)", preco: 18.00 },
+                { id: "m", nome: "Marmita Tradicional (M)", preco: 22.00 },
+                { id: "g", nome: "Marmita Executiva (G)", preco: 26.00 }
+            ],
+            extras: [
+                { id: "adic-1", nome: "Extra Churrasco", preco: 6.00, bg: "#fff5f5", border: "#fecdd3" },
+                { id: "adic-2", nome: "Extra Tilápia", preco: 8.00, bg: "#f0f9ff", border: "#bae6fd" }
+            ],
+            bebidas: [
+                { id: "lata", nome: "Refrigerante Lata", preco: 6.00, tipo_lista: "saboresRefrigerante" },
+                { id: "2litros", nome: "Refrigerante 2 Litros", preco: 12.00, tipo_lista: "sabores2Litros" },
+                { id: "suco", nome: "Suco Natural 400ml", preco: 7.00, tipo_lista: "saboresSuco" }
+            ],
+            acompanhamentos: ["Arroz Branco", "Arroz Integral", "Feijão Carioca", "Farofa Gourmet", "Batata Frita", "Purê de Batata", "Salada Fresca", "Macarrão"],
+            saboresRefrigerante: ["Coca-Cola Lata", "Coca-Cola Zero", "Guaraná Lata", "Fanta Laranja"],
+            sabores2Litros: ["Coca-Cola 2L", "Guaraná 2L", "Fanta 2L"],
+            saboresSuco: ["Suco de Laranja", "Suco de Limão", "Suco de Maracujá"],
+            taxaEntregaPadrao: 3.00 
+        };
+
+        let carrinho = [];
+        let itemEmMontagem = null;
+        let indexSendoEditado = null;
+        let bebidaEmSelecao = null;
+        let taxaEntregaAtual = CONFIG_SISTEMA.taxaEntregaPadrao;
+        let valorTotalPedidoGlobal = taxaEntregaAtual;
+
+        window.onload = function() {
+            renderizarCardapioMenu();
+            renderizarAcompanhamentosInterface();
+            renderizarExtrasInterface();
+            atualizarInterface();
+        };
+
+        function renderizarCardapioMenu() {
+            const containerMarmitas = document.getElementById('container-marmitas-menu');
+            containerMarmitas.innerHTML = "";
+            CONFIG_SISTEMA.marmitas.forEach(marmita => {
+                const div = document.createElement('div');
+                div.className = 'item-cardapio';
+                div.innerHTML = `
+                    <div class="item-info">
+                        <h3>${marmita.nome}</h3>
+                        <span class="preco">R$ ${marmita.preco.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <button class="btn-adicionar" onclick="abrirMontagem('${marmita.id}')">Montar ➔</button>
+                `;
+                containerMarmitas.appendChild(div);
+            });
+
+            const containerBebidas = document.getElementById('container-bebidas-menu');
+            containerBebidas.innerHTML = "";
+            CONFIG_SISTEMA.bebidas.forEach(bebida => {
+                const div = document.createElement('div');
+                div.className = 'item-cardapio';
+                div.innerHTML = `
+                    <div class="item-info">
+                        <h3>${bebida.nome}</h3>
+                        <span class="preco">R$ ${bebida.preco.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <button class="btn-adicionar" onclick="abrirSelecaoBebida('${bebida.id}')">Escolher ➔</button>
+                `;
+                containerBebidas.appendChild(div);
+            });
+        }
+
+        function renderizarAcompanhamentosInterface() {
+            const container = document.getElementById('container-acompanhamentos-interface');
+            container.innerHTML = "";
+            CONFIG_SISTEMA.acompanhamentos.forEach(item => {
+                const label = document.createElement('label');
+                label.className = 'opcao-checkbox';
+                label.innerHTML = `<input type="checkbox" class="cb-comp" value="${item}"> ${item}`;
+                container.appendChild(label);
+            });
+        }
+
+        function renderizarExtrasInterface() {
+            const container = document.getElementById('container-extras-interface');
+            container.innerHTML = "";
+            CONFIG_SISTEMA.extras.forEach(extra => {
+                const label = document.createElement('label');
+                label.className = 'opcao-checkbox';
+                label.style.background = extra.bg || 'var(--cor-fundo)';
+                label.style.borderColor = extra.border || 'var(--cor-borda)';
+                label.innerHTML = `
+                    <input type="checkbox" class="cb-adic" value="${extra.nome}" data-preco="${extra.preco}">
+                    <span>${extra.nome} (+R$ ${extra.preco.toFixed(2).replace('.', ',')})</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function alterarModoEnvio() {
+            const modo = document.getElementById('envio').value;
+            const campoEndereco = document.getElementById('campo-endereco');
+            if (modo === "Retirada") {
+                taxaEntregaAtual = 0.00;
+                campoEndereco.style.display = "none";
+                document.getElementById('endereco').value = ""; 
+            } else {
+                taxaEntregaAtual = CONFIG_SISTEMA.taxaEntregaPadrao;
+                campoEndereco.style.display = "block";
+            }
+            atualizarInterface();
+        }
+
+        function toggleQuantidadeCopos() {
+            const cbCopos = document.getElementById('cb-copos');
+            document.getElementById('controle-qtd-copos').style.display = cbCopos.checked ? "flex" : "none";
+        }
+
+        function verificarFormaPagamento() {
+            const pagamento = document.getElementById('pagamento').value;
+            document.getElementById('campo-troco').style.display = (pagamento === "Dinheiro") ? "block" : "none";
+            if(pagamento !== "Dinheiro") document.getElementById('troco').value = "";
+        }
+
+        function alterarQtdMarmitaModal(mudanca) {
+            const elQtd = document.getElementById('modal-marmita-qtd-numero');
+            let qtdAtual = parseInt(elQtd.innerText) + mudanca;
+            if (qtdAtual < 1) qtdAtual = 1;
+            elQtd.innerText = qtdAtual;
+        }
+
+        function abrirSelecaoBebida(idBebida) {
+            const bebida = CONFIG_SISTEMA.bebidas.find(b => b.id === idBebida);
+            if (!bebida) return;
+
+            bebidaEmSelecao = { tipo: bebida.id, nomeBase: bebida.nome, preco: bebida.preco };
+            document.getElementById('modal-bebida-titulo').innerText = 'Escolha: ' + bebida.nome;
+
+            const containerSabores = document.getElementById('container-sabores-refrigerante');
+            containerSabores.innerHTML = "";
+
+            let listaSabores = CONFIG_SISTEMA[bebida.tipo_lista] || [];
+
+            listaSabores.forEach((sabor) => {
+                const div = document.createElement('div');
+                div.style = "display: flex; justify-content: space-between; align-items: center; background: var(--cor-fundo); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--cor-borda);";
+                div.innerHTML = `
+                    <span style="font-weight:600; flex:1; color: var(--cor-escura);">${sabor}</span>
+                    <div class="controle-qtd" data-sabor="${sabor}">
+                        <button class="btn-qtd" onclick="alterarQtdModalBebida(this, -1)">-</button>
+                        <span class="qtd-numero modal-qtd-sabor">0</span>
+                        <button class="btn-qtd" onclick="alterarQtdModalBebida(this, 1)">+</button>
+                    </div>
+                `;
+                containerSabores.appendChild(div);
+            });
+
+            document.getElementById('modal-bebida').style.display = 'flex';
+        }
+
+        function alterarQtdModalBebida(botao, mudanca) {
+            const elementoQtd = botao.parentNode.querySelector('.modal-qtd-sabor');
+            let qtdAtual = parseInt(elementoQtd.innerText) + mudanca;
+            if (qtdAtual < 0) qtdAtual = 0;
+            elementoQtd.innerText = qtdAtual;
+        }
+
+        function fecharSelecaoBebida() {
+            document.getElementById('modal-bebida').style.display = 'none';
+            bebidaEmSelecao = null;
+        }
+
+        function confirmarSelecaoBebida() {
+            let adicionouAlgum = false;
+            document.querySelectorAll('#container-sabores-refrigerante .controle-qtd').forEach(controle => {
+                const sabor = controle.getAttribute('data-sabor');
+                const qtd = parseInt(controle.querySelector('.modal-qtd-sabor').innerText);
+
+                if (qtd > 0) {
+                    adicionouAlgum = true;
+                    let existente = carrinho.find(item => item.tipo === bebidaEmSelecao.tipo && item.nome === sabor);
+                    if (existente) {
+                        existente.qtd += qtd;
+                    } else {
+                        carrinho.push({ tipo: bebidaEmSelecao.tipo, nome: sabor, preco: bebidaEmSelecao.preco, qtd: qtd });
+                    }
+                }
+            });
+
+            if (!adicionouAlgum) {
+                alert("Por favor, selecione pelo menos 1 unidade!");
+                return;
+            }
+            fecharSelecaoBebida();
+            atualizarInterface();
+        }
+
+        /* Funções de Login e Alternância da Visualização de Senha */
+        function toggleVisibilidadeSenha(idInput, botao) {
+            const input = document.getElementById(idInput);
+            if (input.type === "password") {
+                input.type = "text";
+                botao.innerText = "🙈";
+            } else {
+                input.type = "password";
+                botao.innerText = "👁️";
+            }
+        }
+
+        function abrirModalLoginDono() {
+            const inputSenha = document.getElementById('inp-senha-dono');
+            inputSenha.value = "";
+            inputSenha.type = "password";
+            document.querySelector('.btn-toggle-senha').innerText = "👁️";
+            document.getElementById('modal-login-dono').style.display = 'flex';
+        }
+
+        function fecharModalLoginDono() {
+            document.getElementById('modal-login-dono').style.display = 'none';
+        }
+
+        function validarSenhaDono() {
+            const senhaDig = document.getElementById('inp-senha-dono').value;
+            if (senhaDig === CONFIG_SISTEMA.senhaDono) {
+                fecharModalLoginDono();
+                carregarEExibirPainelDono();
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+
+        function carregarEExibirPainelDono() {
+            const divMarmitasDono = document.getElementById('inputs-marmitas-dono');
+            divMarmitasDono.innerHTML = "";
+            CONFIG_SISTEMA.marmitas.forEach(marmita => {
+                divMarmitasDono.innerHTML += `
+                    <div class="item-edicao-dono" data-marmita-id="${marmita.id}">
+                        <strong>${marmita.nome}</strong>
+                        <label>Valor (R$):</label>
+                        <input type="number" step="0.01" class="edit-marmita-preco" value="${marmita.preco}">
+                    </div>
+                `;
+            });
+
+            const divExtrasDono = document.getElementById('inputs-extras-dono');
+            divExtrasDono.innerHTML = "";
+            CONFIG_SISTEMA.extras.forEach(extra => {
+                divExtrasDono.innerHTML += `
+                    <div class="item-edicao-dono" data-extra-id="${extra.id}">
+                        <label>Nome do Extra:</label>
+                        <input type="text" class="edit-extra-nome" value="${extra.nome}">
+                        <label>Valor (R$):</label>
+                        <input type="number" step="0.01" class="edit-extra-preco" value="${extra.preco}">
+                    </div>
+                `;
+            });
+
+            const divBebidasDono = document.getElementById('inputs-bebidas-dono');
+            divBebidasDono.innerHTML = "";
+            CONFIG_SISTEMA.bebidas.forEach(bebida => {
+                divBebidasDono.innerHTML += `
+                    <div class="item-edicao-dono" data-bebida-id="${bebida.id}">
+                        <label>Nome do Grupo/Categoria:</label>
+                        <input type="text" class="edit-bebida-nome" value="${bebida.nome}">
+                        <label>Valor das Opções deste grupo (R$):</label>
+                        <input type="number" step="0.01" class="edit-bebida-preco" value="${bebida.preco}">
+                    </div>
+                `;
+            });
+
+            document.getElementById('inp-sistema-sabores').value = CONFIG_SISTEMA.saboresRefrigerante.join(', ');
+            document.getElementById('inp-sistema-2litros').value = CONFIG_SISTEMA.sabores2Litros.join(', ');
+            document.getElementById('inp-sistema-sucos').value = CONFIG_SISTEMA.saboresSuco.join(', ');
+            document.getElementById('inp-sistema-acompanhamentos').value = CONFIG_SISTEMA.acompanhamentos.join(', ');
+
+            document.getElementById('modal-dono').style.display = 'flex';
+        }
+
+        function fecharDono() {
+            document.getElementById('modal-dono').style.display = 'none';
+        }
+
+        function salvarTudoDono() {
+            document.querySelectorAll('#inputs-marmitas-dono .item-edicao-dono').forEach(div => {
+                const id = div.getAttribute('data-marmita-id');
+                const marmita = CONFIG_SISTEMA.marmitas.find(m => m.id === id);
+                if (marmita) {
+                    marmita.preco = parseFloat(div.querySelector('.edit-marmita-preco').value) || 0;
+                }
+            });
+
+            document.querySelectorAll('#inputs-extras-dono .item-edicao-dono').forEach(div => {
+                const id = div.getAttribute('data-extra-id');
+                const extra = CONFIG_SISTEMA.extras.find(e => e.id === id);
+                if (extra) {
+                    extra.nome = div.querySelector('.edit-extra-nome').value;
+                    extra.preco = parseFloat(div.querySelector('.edit-extra-preco').value) || 0;
+                }
+            });
+
+            document.querySelectorAll('#inputs-bebidas-dono .item-edicao-dono').forEach(div => {
+                const id = div.getAttribute('data-bebida-id');
+                const bebida = CONFIG_SISTEMA.bebidas.find(b => b.id === id);
+                if (bebida) {
+                    bebida.nome = div.querySelector('.edit-bebida-nome').value;
+                    bebida.preco = parseFloat(div.querySelector('.edit-bebida-preco').value) || 0;
+                }
+            });
+
+            CONFIG_SISTEMA.saboresRefrigerante = document.getElementById('inp-sistema-sabores').value.split(',').map(s => s.trim()).filter(s => s !== "");
+            CONFIG_SISTEMA.sabores2Litros = document.getElementById('inp-sistema-2litros').value.split(',').map(s => s.trim()).filter(s => s !== "");
+            CONFIG_SISTEMA.saboresSuco = document.getElementById('inp-sistema-sucos').value.split(',').map(s => s.trim()).filter(s => s !== "");
+            CONFIG_SISTEMA.acompanhamentos = document.getElementById('inp-sistema-acompanhamentos').value.split(',').map(s => s.trim()).filter(s => s !== "");
+
+            renderizarCardapioMenu();
+            renderizarAcompanhamentosInterface();
+            renderizarExtrasInterface();
+            alert("Preços, Nomes e Sabores Atualizados com Sucesso!");
+            fecharDono();
+            atualizarInterface();
+        }
+
+        function abrirMontagem(idMarmita) {
+            indexSendoEditado = null; 
+            const marmita = CONFIG_SISTEMA.marmitas.find(m => m.id === idMarmita);
+            if (!marmita) return;
+
+            itemEmMontagem = { nome: marmita.nome, preco: marmita.preco };
+            document.getElementById('modal-titulo').innerText = 'Configurar: ' + marmita.nome;
+            document.getElementById('modal-marmita-qtd-numero').innerText = "1"; 
+            document.querySelectorAll('.cb-comp').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.cb-adic').forEach(cb => cb.checked = false);
+            document.getElementById('modal-montagem').style.display = 'flex';
+        }
+
+        function editarMarmitaCarrinho(index) {
+            indexSendoEditado = index;
+            const item = carrinho[index];
+
+            itemEmMontagem = { nome: item.nome, preco: item.preco };
+            document.getElementById('modal-titulo').innerText = 'Editando: ' + item.nome;
+            document.getElementById('modal-marmita-qtd-numero').innerText = item.qtd || "1";
+
+            document.querySelectorAll('.cb-comp').forEach(cb => {
+                cb.checked = item.acompanhamentos.includes(cb.value);
+            });
+            document.querySelectorAll('.cb-adic').forEach(cb => {
+                cb.checked = item.adicionais.some(adic => adic.nome === cb.value);
+            });
+
+            document.getElementById('modal-montagem').style.display = 'flex';
+        }
+
+        function fecharMontagem() {
+            document.getElementById('modal-montagem').style.display = 'none';
+            itemEmMontagem = null; indexSendoEditado = null;
+        }
+
+        function confirmarMarmita() {
+            let acompanhamentos = [];
+            document.querySelectorAll('.cb-comp:checked').forEach(cb => acompanhamentos.push(cb.value));
+
+            if (acompanhamentos.length === 0) {
+                alert("Selecione ao menos um acompanhamento!");
+                return;
+            }
+
+            let adicionais = [];
+            let totalAdicionais = 0;
+            document.querySelectorAll('.cb-adic:checked').forEach(cb => {
+                let prc = parseFloat(cb.getAttribute('data-preco'));
+                adicionais.push({ nome: cb.value, preco: prc });
+                totalAdicionais += prc;
+            });
+
+            const qtdSelecionada = parseInt(document.getElementById('modal-marmita-qtd-numero').innerText) || 1;
+
+            let estruturaMarmita = {
+                tipo: 'marmita', nome: itemEmMontagem.nome, preco: itemEmMontagem.preco, qtd: qtdSelecionada,
+                acompanhamentos: acompanhamentos, adicionais: adicionais, totalAdicionais: totalAdicionais
+            };
+
+            if (indexSendoEditado !== null) {
+                carrinho[indexSendoEditado] = estruturaMarmita;
+            } else {
+                carrinho.push(estruturaMarmita);
+            }
+            fecharMontagem();
+            atualizarInterface();
+        }
+
+        function removerItem(index) {
+            carrinho.splice(index, 1);
+            atualizarInterface();
+        }
+
+        function atualizarInterface() {
+            const containerLista = document.getElementById('lista-carrinho-visual');
+            containerLista.innerHTML = "";
+            
+            let subtotalMarmitas = 0, subtotalAdicionais = 0, subtotalBebidas = 0, possuiRefri2Litros = false;
+
+            if (carrinho.length === 0) {
+                containerLista.innerHTML = '<p style="color: var(--cor-texto-mutado); font-style: italic; font-size: 0.9rem; text-align: center; padding: 12px 0;">Nenhum item adicionado ainda...</p>';
+            } else {
+                carrinho.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'item-carrinho-lista';
+
+                    if (item.tipo === '2litros') possuiRefri2Litros = true;
+
+                    if (item.tipo === 'marmita') {
+                        const subMarmitasCalculado = item.preco * item.qtd;
+                        const subAdicionaisCalculado = item.totalAdicionais * item.qtd;
+                        subtotalMarmitas += subMarmitasCalculado;
+                        subtotalAdicionais += subAdicionaisCalculado;
+                        
+                        let txtAdic = "";
+                        if(item.adicionais.length > 0) {
+                            let nomesAdic = item.adicionais.map(a => '+' + a.nome).join(', ');
+                            txtAdic = `<br><small style="color: var(--cor-primaria-hover); font-weight:700;">➕ Extras: ${nomesAdic}</small>`;
+                        }
+
+                        div.innerHTML = `
+                            <div>
+                                <strong style="color: var(--cor-escura);">${item.qtd}x ${item.nome}</strong> - R$ ${(subMarmitasCalculado + subAdicionaisCalculado).toFixed(2).replace('.', ',')}
+                                <br><small style="color:var(--cor-texto-mutado)">🍚 Acomp: ${item.acompanhamentos.join(', ')}</small>${txtAdic}
+                            </div>
+                            <div class="botoes-carrinho-acoes">
+                                <button class="btn-editar-item" onclick="editarMarmitaCarrinho(${index})">Editar ✏️</button>
+                                <button class="btn-remover" onclick="removerItem(${index})">✕</button>
+                            </div>
+                        `;
+                    } else {
+                        const totalBebida = item.preco * item.qtd;
+                        subtotalBebidas += totalBebida;
+                        div.innerHTML = `
+                            <div><strong style="color: var(--cor-escura);">${item.qtd}x ${item.nome}</strong> - R$ ${totalBebida.toFixed(2).replace('.', ',')}</div>
+                            <div class="botoes-carrinho-acoes">
+                                <button class="btn-remover" onclick="removerItem(${index})">✕</button>
+                            </div>
+                        `;
+                    }
+                    containerLista.appendChild(div);
+                });
+            }
+
+            document.getElementById('secao-copos-descartaveis').style.display = possuiRefri2Litros ? "flex" : "none";
+            if (!possuiRefri2Litros) {
+                document.getElementById('cb-copos').checked = false;
+                document.getElementById('controle-qtd-copos').style.display = "none";
+            }
+
+            valorTotalPedidoGlobal = subtotalMarmitas + subtotalAdicionais + subtotalBebidas + taxaEntregaAtual;
+
+            document.getElementById('calc-marmitas').innerText = subtotalMarmitas.toFixed(2).replace('.', ',');
+            document.getElementById('calc-adicionais').innerText = subtotalAdicionais.toFixed(2).replace('.', ',');
+            document.getElementById('calc-bebidas').innerText = subtotalBebidas.toFixed(2).replace('.', ',');
+            document.getElementById('calc-entrega').innerText = taxaEntregaAtual.toFixed(2).replace('.', ',');
+            document.getElementById('calc-total').innerText = valorTotalPedidoGlobal.toFixed(2).replace('.', ',');
+            document.getElementById('valor-total').innerText = valorTotalPedidoGlobal.toFixed(2).replace('.', ',');
+        }
+
+        function enviarParaWhatsApp() {
+            if (carrinho.length === 0) { alert("Seu carrinho está vazio!"); return; }
+
+            const modoEnvio = document.getElementById('envio').value;
+            const endereco = document.getElementById('endereco').value.trim();
+            const pagamento = document.getElementById('pagamento').value;
+            const trocoInput = document.getElementById('troco').value.trim();
+            const colherzinha = document.getElementById('cb-colherzinha').checked;
+            const copos = document.getElementById('cb-copos').checked;
+            const qtdCopos = document.getElementById('qtd-copos').value;
+
+            if (modoEnvio === "Entrega" && !endereco) { alert("Por favor, preencha o Endereço."); return; }
+
+            let textoTrocoFinal = "";
+            if (pagamento === "Dinheiro") {
+                if (!trocoInput) { alert("Informe o troco."); return; }
+                textoTrocoFinal = trocoInput;
+            }
+
+            let msg = '*NOVO PEDIDO - SANTOS DELIVERY* 🍛\n\n';
+            msg += '*Tipo de Envio:* ' + modoEnvio + '\n';
+            if (modoEnvio === "Entrega") msg += '*Endereço:* ' + endereco + '\n';
+            msg += '*Pagamento:* ' + pagamento + '\n';
+            if (pagamento === "Dinheiro") msg += '*Troco:* ' + textoTrocoFinal + '\n';
+            msg += '*Colherzinha:* ' + (colherzinha ? 'Sim 🥄' : 'Não') + '\n';
+            if (document.getElementById('secao-copos-descartaveis').style.display !== "none") {
+                msg += '*Copos Descartáveis:* ' + (copos ? 'Sim (' + qtdCopos + ' un) 🥤' : 'Não') + '\n';
+            }
+
+            msg += '\n--- *ITENS SOLICITADOS* ---\n\n';
+            let subM = 0, subA = 0, subB = 0;
+
+            carrinho.forEach((item, index) => {
+                if (item.tipo === 'marmita') {
+                    const subMarmitasCalculado = item.preco * item.qtd;
+                    const subAdicionaisCalculado = item.totalAdicionais * item.qtd;
+                    subM += subMarmitasCalculado; subA += subAdicionaisCalculado;
+                    msg += '*' + (index + 1) + '. ' + item.qtd + 'x ' + item.nome + '* (R$ ' + (subMarmitasCalculado + subAdicionaisCalculado).toFixed(2).replace('.', ',') + ')\n';
+                    msg += '• Acomp: ' + item.acompanhamentos.join(', ') + '\n';
+                    if(item.adicionais.length > 0) msg += '• Extras: ' + item.adicionais.map(a => a.nome).join(', ') + '\n';
+                    msg += '\n';
+                } else {
+                    const totalB = item.preco * item.qtd;
+                    subB += totalB;
+                    msg += '• *' + item.qtd + 'x ' + item.nome + '* - R$ ' + totalB.toFixed(2).replace('.', ',') + '\n\n';
+                }
+            });
+
+            msg += '--- *VALORES TOTAIS* ---\n';
+            msg += '• Marmitas: R$ ' + subM.toFixed(2).replace('.', ',') + '\n';
+            if(subA > 0) msg += '• Extras: R$ ' + subA.toFixed(2).replace('.', ',') + '\n';
+            if(subB > 0) msg += '• Bebidas/Sucos: R$ ' + subB.toFixed(2).replace('.', ',') + '\n';
+            msg += '• Entrega: R$ ' + taxaEntregaAtual.toFixed(2).replace('.', ',') + '\n';
+            msg += '*Valor Total Geral: R$ ' + valorTotalPedidoGlobal.toFixed(2).replace('.', ',') + '*';
+
+            window.open('https://api.whatsapp.com/send?phone=' + CONFIG_SISTEMA.whatsapp + '&text=' + encodeURIComponent(msg), '_blank');
+        }
+    </script>
+</body>
+</html>
